@@ -200,6 +200,10 @@ rm -rf results/*
 
 Check the path before running this, as there is no undo.
 
+## Result Screenshot
+
+![JMeter-Report](src\screenshots\LoadRun-20261212-175403.png)
+
 ## Run without Docker Compose
 
 Build the image:
