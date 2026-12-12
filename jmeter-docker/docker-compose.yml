@@ -1,0 +1,11 @@
+services:
+  jmeter:
+    build: .
+    image: my-jmeter:5.6.3
+    env_file: ${ENV_FILE:-jmeter.env}
+    environment:
+      RUN_ID: ${RUN_ID:-}
+    volumes:
+      - ./tests:/jmeter/tests
+      - ./data:/jmeter/data
+      - ./results:/jmeter/results
