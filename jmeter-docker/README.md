@@ -202,7 +202,7 @@ Check the path before running this, as there is no undo.
 
 ## Result Screenshot
 
-![JMeter-Report](src\screenshots\LoadRun-20261212-175403.png)
+![JMeter-Report](https://github.com/PrajwalBelkhode/prajwal-qa-automation-lab/blob/main/jmeter-docker/src/screenshots/LoadRun-20261212-175403.png)
 
 ## Run without Docker Compose
 
