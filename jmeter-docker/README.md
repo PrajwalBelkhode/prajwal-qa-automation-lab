@@ -28,13 +28,19 @@ The default test is time-based and runs for the duration set in `jmeter.env`.
 |-- docker-compose.yml
 |-- entrypoint.sh
 |-- jmeter.env
+|-- README.md
 |-- data/
-|-- tests/
-|   |-- Loadrun-1.jmx
-|   `-- sample.jmx
-`-- results/
-    |-- <RUN_ID>.jtl
-    `-- report-<RUN_ID>/
+|   `-- .gitkeep
+|-- results/
+|   |-- .gitkeep
+|   |-- <RUN_ID>.jtl
+|   `-- report-<RUN_ID>/
+|-- src/
+|   `-- screenshots/
+|       `-- LoadRun-20261212-175403.png
+`-- tests/
+    |-- Loadrun-1.jmx
+    `-- sample.jmx
 ```
 
 - `.dockerignore` excludes `results`, `tests`, `data`, `.env`, and `*.jtl` from the Docker build context.
@@ -42,10 +48,12 @@ The default test is time-based and runs for the duration set in `jmeter.env`.
 - `docker-compose.yml` defines the `jmeter` service, selects the env file, and mounts `tests/`, `data/`, and `results/`.
 - `entrypoint.sh` converts `JMX_*` environment variables to `-J` properties and runs JMeter in non-GUI mode.
 - `jmeter.env` contains the default test and JVM settings.
-- `data/` holds CSV files or other test data (mounted at `/jmeter/data`).
+- `README.md` documents setup, configuration, execution, and troubleshooting.
+- `data/` holds CSV files or other test data (mounted at `/jmeter/data`; `.gitkeep` keeps the empty folder tracked in Git).
+- `results/` stores raw JTL files and generated HTML reports (`.gitkeep` keeps the folder tracked while run outputs are gitignored).
+- `src/screenshots/` holds test run screenshots (such as `LoadRun-20261212-175403.png`).
 - `tests/Loadrun-1.jmx` sends `GET /todos` requests to JSONPlaceholder. It is time-based: the scheduler is on and loops are infinite, so `JMX_DURATION` decides when the run ends.
 - `tests/sample.jmx` sends `GET /` requests to a configurable host, port, and protocol. It is loop-based: `JMX_LOOPS` decides how many iterations run.
-- `results/` stores raw JTL files and generated HTML reports.
 
 ## Run tests
 
